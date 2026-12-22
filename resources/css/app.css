@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@source "../views/**/*.blade.php";
+@source "../../src/**/*.ts";
+@source "../../server.ts";
+
+@theme {
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --color-canvas: #FAF9F7;
+    --color-surface: #FFFFFF;
+    --color-surface-subtle: #F3F0EB;
+    --color-ink: #181512;
+    --color-ink-muted: #5C554E;
+    --color-line: #E7E2DA;
+    --color-brand: #8C2D46;
+    --color-brand-hover: #702136;
+    --color-brand-soft: #F9EFF2;
+    --color-brass: #A67C46;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-family: var(--font-sans);
+        color: var(--color-ink);
+        background-color: var(--color-canvas);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+.font-display {
+    font-family: var(--font-display);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}

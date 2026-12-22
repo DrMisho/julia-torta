@@ -1,14 +1,29 @@
 {
     "private": true,
+    "type": "module",
     "scripts": {
-        "dev": "vite",
-        "build": "vite build"
+        "dev": "tsx server.ts",
+        "dev:vite": "vite",
+        "build": "vite build",
+        "start": "tsx server.ts",
+        "lint": "tsc --noEmit"
     },
-    "devDependencies": {
-        "axios": "^0.27",
-        "laravel-vite-plugin": "^0.5.0",
-        "lodash": "^4.17.19",
-        "postcss": "^8.1.14",
-        "vite": "^3.0.0"
+    "devDependencies": {},
+    "dependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/bcryptjs": "^2.4.6",
+        "@types/cookie-parser": "^1.4.10",
+        "@types/express": "^5.0.6",
+        "@types/multer": "^2.3.0",
+        "@types/node": "^26.6.12",
+        "bcryptjs": "^3.0.3",
+        "cookie-parser": "^1.4.7",
+        "express": "^5.3.0",
+        "laravel-vite-plugin": "^3.2.2",
+        "multer": "^2.5.0",
+        "tailwindcss": "^4.3.5",
+        "tsx": "^4.23.16",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5"
     }
 }

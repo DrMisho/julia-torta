@@ -1,44 +1,60 @@
 <?php
 
-use App\Http\Controllers\AdminController;
+declare(strict_types=1);
+
+use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminCakeController;
+use App\Http\Controllers\Admin\AdminCategoryController;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminMessageController;
 use App\Http\Controllers\CakeController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+// Public Storefront
+Route::get('/', [CakeController::class, 'index'])->name('home');
+Route::get('/cakes', [CakeController::class, 'menu'])->name('cakes.index');
+Route::get('/cakes/{cake:slug}', [CakeController::class, 'show'])->name('cakes.show');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('contact.store');
 
-Route::get('/', [CakeController::class, 'index']);
+// Dynamic SEO Sitemap
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
-Route::get('/cakes', [CakeController::class, 'menu'])->name('cakes');
+// Admin Authentication (Guest)
+Route::prefix('admin')->name('admin.')->group(function (): void {
+    Route::middleware('guest')->group(function (): void {
+        Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
+        Route::post('/login', [AdminAuthController::class, 'authenticate'])
+            ->middleware('throttle:8,1')
+            ->name('login.submit');
+    });
 
-Route::get('/cakes/{cake:slug}', [CakeController::class, 'show']);
+    // Protected Admin Workspace
+    Route::middleware(['auth', 'admin'])->group(function (): void {
+        Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
 
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
 
+        // Products (Cakes) CRUD
+        Route::get('/cakes', [AdminCakeController::class, 'index'])->name('cakes.index');
+        Route::get('/cakes/create', [AdminCakeController::class, 'create'])->name('cakes.create');
+        Route::post('/cakes', [AdminCakeController::class, 'store'])->name('cakes.store');
+        Route::get('/cakes/{cake:slug}/edit', [AdminCakeController::class, 'edit'])->name('cakes.edit');
+        Route::put('/cakes/{cake:slug}', [AdminCakeController::class, 'update'])->name('cakes.update');
+        Route::delete('/cakes/{cake:slug}', [AdminCakeController::class, 'destroy'])->name('cakes.destroy');
 
+        // Categories CRUD
+        Route::get('/categories', [AdminCategoryController::class, 'index'])->name('categories.index');
+        Route::post('/categories', [AdminCategoryController::class, 'store'])->name('categories.store');
+        Route::put('/categories/{category:slug}', [AdminCategoryController::class, 'update'])->name('categories.update');
+        Route::delete('/categories/{category:slug}', [AdminCategoryController::class, 'destroy'])->name('categories.destroy');
 
-Route::get('/admin', [AdminController::class, 'index'])->middleware('auth');
-
-Route::get('/admin/login', [AdminController::class, 'login'])->name('login');
-
-Route::post('/admin/login', [AdminController::class, 'authenticate']);
-
-Route::get('/admin/add-cake', [AdminController::class, 'create'])->middleware('auth');
-
-Route::post('/admin/add-cake', [AdminController::class, 'store'])->middleware('auth');
-
-Route::get('/admin/edit-cake/{cake:slug}', [AdminController::class, 'edit'])->middleware('auth');
-
-Route::post('/admin/edit-cake/{cake}', [AdminController::class, 'update'])->middleware('auth');
-
-Route::delete('/admin/delete-cake/{cake:slug}', [AdminController::class, 'destroy'])->middleware('auth');
-
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+        // Customer Inquiries Inbox
+        Route::get('/messages', [AdminMessageController::class, 'index'])->name('messages.index');
+        Route::patch('/messages/{contact}/toggle-read', [AdminMessageController::class, 'toggleRead'])->name('messages.toggle-read');
+        Route::delete('/messages/{contact}', [AdminMessageController::class, 'destroy'])->name('messages.destroy');
+    });
+});

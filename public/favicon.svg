@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#8C2D46"/>
+  <rect x="4" y="4" width="56" height="56" rx="12" stroke="#F4DFD5" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Minimalist Artisan Crown -->
+  <path d="M22 23L25 16L32 20L39 16L42 23H22Z" fill="#F3D299"/>
+  <circle cx="25" cy="14.5" r="1.6" fill="#F3D299"/>
+  <circle cx="32" cy="13.5" r="1.8" fill="#F3D299"/>
+  <circle cx="39" cy="14.5" r="1.6" fill="#F3D299"/>
+  <!-- Upper Cake Tier -->
+  <rect x="20" y="26" width="24" height="10" rx="2.5" fill="#FFFDF9"/>
+  <path d="M20 30C22.5 32.2 25.5 32.2 28 30C30.5 32.2 33.5 32.2 36 30C38.5 32.2 41.5 32.2 44 30" stroke="#8C2D46" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Lower Cake Tier -->
+  <rect x="14" y="38" width="36" height="11" rx="3" fill="#FFFDF9"/>
+  <path d="M14 42.5C17 44.8 20 44.8 23 42.5C26 44.8 29 44.8 32 42.5C35 44.8 38 44.8 41 42.5C44 44.8 47 44.8 50 42.5" stroke="#D9A66C" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Cake Stand Base -->
+  <path d="M11 51.5H53" stroke="#F3D299" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

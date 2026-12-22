@@ -1,24 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreContactRequest;
 use App\Models\Contact;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 
 class ContactController extends Controller
 {
-    public function store(Request $request)
+    public function store(StoreContactRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|min:3|max:255',
-            'email' => 'required|email|max:255',
-            'phone' => 'required|regex:/^([0-9\s\-\+\(\)]*)$/|min:10',
-            'subject' => 'required|min:3|max:255',
-            'message' => 'required|min:10',
-        ]);
+        Contact::create($request->validated());
 
-        Contact::create($validated);
-
-        return redirect()->back()->with('success', 'Thank you for your message. We will contact you soon!');
+        return back()
+            ->with('success', 'Grazie per il tuo messaggio! Il nostro laboratorio ti risponderà al più presto.');
     }
 }
