@@ -31,11 +31,8 @@
             </p>
         </div>
 
-        <div class="mt-5 flex items-baseline justify-between border-t border-line pt-4">
-            <div class="flex items-baseline gap-1.5">
-                <span class="text-base font-bold text-ink tabular-nums">{{ $cake->formatted_price }}</span>
-                <span class="text-xs text-ink-muted">{{ $cake->unit }}</span>
-            </div>
+        <div class="mt-5 flex items-center justify-between border-t border-line pt-4">
+            <span class="text-xs font-medium text-ink-muted">Su ordinazione</span>
             <a href="{{ route('cakes.show', $cake->slug) }}" class="text-sm font-semibold text-brand transition-colors hover:text-brand-hover whitespace-nowrap shrink-0">
                 Scopri dettagli
             </a>

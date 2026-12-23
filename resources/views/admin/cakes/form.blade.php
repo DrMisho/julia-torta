@@ -39,25 +39,12 @@
                     @error('category_id')<p class="mt-1 text-xs text-red-700">{{ $message }}</p>@enderror
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label for="price" class="block text-sm font-medium text-slate-700">Prezzo (€) *</label>
-                        <input id="price" name="price" type="number" step="0.50" min="1" required value="{{ old('price', $cake->price) }}" placeholder="45.00" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-brand focus:outline-none">
-                        @error('price')<p class="mt-1 text-xs text-red-700">{{ $message }}</p>@enderror
-                    </div>
-                    <div>
-                        <label for="unit" class="block text-sm font-medium text-slate-700">Unità *</label>
-                        <input id="unit" name="unit" type="text" required value="{{ old('unit', $cake->unit ?: 'al kg') }}" placeholder="al kg" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
-                        @error('unit')<p class="mt-1 text-xs text-red-700">{{ $message }}</p>@enderror
-                    </div>
-                </div>
-
                 <div>
                     <label for="servings" class="block text-sm font-medium text-slate-700">Porzioni / Formato</label>
                     <input id="servings" name="servings" type="text" value="{{ old('servings', $cake->servings) }}" placeholder="Es. 12 – 20 porzioni" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
                 </div>
 
-                <div>
+                <div class="md:col-span-2">
                     <label for="allergens" class="block text-sm font-medium text-slate-700">Allergeni</label>
                     <input id="allergens" name="allergens" type="text" value="{{ old('allergens', $cake->allergens) }}" placeholder="Es. Glutine, Uova, Latte, Pistacchio" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
                 </div>

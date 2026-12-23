@@ -43,12 +43,7 @@
                         {{ $cake->cake_name }}
                     </h1>
 
-                    <div class="mt-5 flex items-baseline gap-2 border-y border-line py-4">
-                        <span class="text-3xl font-bold text-ink tabular-nums">{{ $cake->formatted_price }}</span>
-                        <span class="text-sm text-ink-muted">{{ $cake->unit }}</span>
-                    </div>
-
-                    <p class="mt-5 text-base leading-relaxed text-ink-muted">
+                    <p class="mt-5 border-t border-line pt-5 text-base leading-relaxed text-ink-muted">
                         {{ $cake->description }}
                     </p>
 

@@ -135,7 +135,7 @@
 
         <div class="mt-12 text-center">
             <a href="{{ route('cakes.index') }}" class="inline-flex items-center justify-center rounded-lg border border-ink bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white">
-                Apri il Catalogo Completo &amp; Listino Prezzi
+                Apri il Catalogo Completo
             </a>
         </div>
     </section>

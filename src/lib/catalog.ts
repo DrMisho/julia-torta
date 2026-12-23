@@ -169,7 +169,8 @@ export function validateCakeInput(
   const errors: Record<string, string> = {};
   const cakeName = String(body.cake_name ?? '').trim();
   const categoryId = Number(body.category_id);
-  const price = Number(body.price);
+  const hasPrice = body.price !== undefined && body.price !== null && String(body.price).trim() !== '';
+  const price = hasPrice ? Number(body.price) : 0;
   const unit = String(body.unit ?? 'al kg').trim() || 'al kg';
   const servings = String(body.servings ?? '').trim();
   const description = String(body.description ?? '').trim();
@@ -183,8 +184,8 @@ export function validateCakeInput(
   if (!validCategoryIds.includes(categoryId)) {
     errors.category_id = 'Seleziona una categoria valida.';
   }
-  if (Number.isNaN(price) || price < 1 || price > 9999.99) {
-    errors.price = 'Inserisci un prezzo valido maggiore di €1.';
+  if (hasPrice && (Number.isNaN(price) || price < 0 || price > 9999.99)) {
+    errors.price = 'Inserisci un prezzo valido.';
   }
   if (description.length < 10 || description.length > 2000) {
     errors.description = 'La descrizione deve contenere almeno 10 caratteri.';
@@ -225,7 +226,6 @@ export function buildBakeryJsonLd(baseUrl: string, description: string, imageUrl
     telephone: STORE_INFO.phone,
     email: STORE_INFO.email,
     servesCuisine: ['Pasticceria Italiana', 'Cake Design', 'Dolci Orientali'],
-    priceRange: '€€',
     sameAs: Object.values(STORE_INFO.socials),
     department: STORE_INFO.branches.map((branch) => ({
       '@type': 'Bakery',
@@ -266,19 +266,6 @@ export function buildProductJsonLd(
     brand: {
       '@type': 'Brand',
       name: STORE_INFO.name,
-    },
-    offers: {
-      '@type': 'Offer',
-      url: `${baseUrl}/cakes/${cake.slug}`,
-      priceCurrency: 'EUR',
-      price: cake.price.toFixed(2),
-      availability: cake.isAvailable
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/OutOfStock',
-      seller: {
-        '@type': 'Bakery',
-        name: STORE_INFO.name,
-      },
     },
   };
   return JSON.stringify(payload).replace(/<\/script/gi, '<\\/script');

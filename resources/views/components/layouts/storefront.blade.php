@@ -60,7 +60,7 @@
         <div id="mobile-nav" data-mobile-menu class="hidden border-t border-line bg-surface px-4 py-4 md:hidden">
             <nav aria-label="Navigazione mobile" class="flex flex-col gap-2 text-sm font-medium">
                 <a href="{{ route('home') }}" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Home</a>
-                <a href="{{ route('cakes.index') }}" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Collezioni &amp; Prezzi</a>
+                <a href="{{ route('cakes.index') }}" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Collezioni</a>
                 <a href="{{ route('home') }}#chi-siamo" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Chi Siamo</a>
                 <a href="{{ route('home') }}#sedi" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Le Sedi (Milano &amp; Crema)</a>
                 <a href="{{ route('home') }}#contatti" class="mt-2 inline-flex items-center justify-center rounded-lg bg-brand px-4 py-3 text-center font-semibold text-white hover:bg-brand-hover">Ordina Su Misura</a>

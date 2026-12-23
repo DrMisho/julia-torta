@@ -1,13 +1,13 @@
 <x-layouts.storefront
-    title="Menu e Prezzi Torte Artigianali | La Torta Di Julia Milano & Crema"
-    description="Scopri il menu completo e i prezzi di La Torta Di Julia: torte personalizzate, 18esimi, torte bambini, cheesecake, crostate e baklava al pistacchio."
+    title="Menu e Collezioni Torte Artigianali | La Torta Di Julia Milano & Crema"
+    description="Scopri il menu completo di La Torta Di Julia: torte personalizzate, 18esimi, torte bambini, cheesecake, crostate e baklava al pistacchio."
 >
     <section class="border-b border-line bg-surface py-12">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
                 <a href="{{ route('home') }}" class="hover:text-ink">Home</a>
                 <span aria-hidden="true" class="mx-2">/</span>
-                <span class="text-ink">Collezioni &amp; Prezzi</span>
+                <span class="text-ink">Collezioni</span>
             </nav>
 
             <div class="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -18,7 +18,7 @@
                     </p>
                 </div>
 
-                <!-- Functional Search & Price Filter Form -->
+                <!-- Functional Search Form -->
                 <form action="{{ route('cakes.index') }}" method="GET" class="flex flex-wrap items-center gap-3">
                     @if($activeCategory)
                         <input type="hidden" name="category" value="{{ $activeCategory }}">
@@ -32,17 +32,10 @@
                         placeholder="Cerca torta, pistacchio, frutta..."
                         class="w-full rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink sm:w-64 focus:border-brand focus:bg-surface focus:outline-none"
                     >
-                    <label for="menu-price" class="sr-only">Fascia di prezzo</label>
-                    <select id="menu-price" name="price" class="rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-surface focus:outline-none">
-                        <option value="">Tutti i prezzi</option>
-                        <option value="under_35" @selected($activePrice === 'under_35')>Fino a €35</option>
-                        <option value="35_60" @selected($activePrice === '35_60')>€35 – €60</option>
-                        <option value="over_60" @selected($activePrice === 'over_60')>Oltre €60</option>
-                    </select>
                     <button type="submit" class="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover whitespace-nowrap shrink-0">
-                        Filtra
+                        Cerca
                     </button>
-                    @if($searchTerm || $activeCategory || $activePrice)
+                    @if($searchTerm || $activeCategory)
                         <a href="{{ route('cakes.index') }}" class="text-sm font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline whitespace-nowrap shrink-0">
                             Ripristina
                         </a>
@@ -53,7 +46,7 @@
             <!-- Interactive Category Tabs -->
             <div class="mt-8 flex flex-wrap items-center gap-1.5 rounded-xl bg-surface-subtle p-1.5">
                 <a
-                    href="{{ route('cakes.index', array_filter(['search' => $searchTerm, 'price' => $activePrice])) }}"
+                    href="{{ route('cakes.index', array_filter(['search' => $searchTerm])) }}"
                     class="rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 {{ !$activeCategory ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink' }}"
                 >
                     Tutte le Categorie
@@ -63,7 +56,7 @@
                         $isActive = $activeCategory === $category->slug || (string) $activeCategory === (string) $category->id;
                     @endphp
                     <a
-                        href="{{ route('cakes.index', array_filter(['category' => $category->slug, 'search' => $searchTerm, 'price' => $activePrice])) }}"
+                        href="{{ route('cakes.index', array_filter(['category' => $category->slug, 'search' => $searchTerm])) }}"
                         class="rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 {{ $isActive ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink' }}"
                     >
                         {{ $category->name }} ({{ $category->cakes_count }})

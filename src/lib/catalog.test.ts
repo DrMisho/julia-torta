@@ -81,18 +81,17 @@ test('validateContactInput validates branch selection and rejects invalid emails
   assert.equal(valid.data?.branch, 'milano');
 });
 
-test('validateCakeInput enforces valid category, price, and description', () => {
-  const bad = validateCakeInput({ cake_name: 'X', category_id: 999, price: 0, description: 'short' }, [1, 2]);
+test('validateCakeInput enforces valid category and description without requiring price', () => {
+  const bad = validateCakeInput({ cake_name: 'X', category_id: 999, description: 'short' }, [1, 2]);
   assert.equal(bad.ok, false);
   assert.ok(bad.errors.category_id);
-  assert.ok(bad.errors.price);
+  assert.ok(bad.errors.description);
+  assert.equal(bad.errors.price, undefined);
 
   const ok = validateCakeInput(
     {
       cake_name: 'Torta Pistacchio di Bronte',
       category_id: 2,
-      price: '49.50',
-      unit: 'al kg',
       description: 'Torta artigianale con crema al pistacchio verde di Bronte e pan di Spagna soffice.',
       is_available: '1',
       is_featured: '1',
@@ -100,15 +99,16 @@ test('validateCakeInput enforces valid category, price, and description', () => 
     [1, 2]
   );
   assert.equal(ok.ok, true);
-  assert.equal(ok.data?.price, 49.5);
+  assert.equal(ok.data?.price, 0);
   assert.equal(ok.data?.isFeatured, true);
 });
 
-test('SEO JSON-LD embeds both Milano and Crema branches and Product offer schema', () => {
+test('SEO JSON-LD embeds both Milano and Crema branches and Product schema without prices', () => {
   const bakeryJson = JSON.parse(
     buildBakeryJsonLd('https://latortadijulia.it', 'Pasticceria Artigianale', 'https://latortadijulia.it/img.jpg')
   );
   assert.equal(bakeryJson['@type'], 'Bakery');
+  assert.equal(bakeryJson.priceRange, undefined);
   assert.equal(bakeryJson.department.length, 2);
   assert.equal(bakeryJson.department[0].address.streetAddress, 'Via Padova, 95');
   assert.equal(bakeryJson.department[0].address.postalCode, '20127');
@@ -120,8 +120,8 @@ test('SEO JSON-LD embeds both Milano and Crema branches and Product offer schema
     buildProductJsonLd('https://latortadijulia.it', cake, 'Torte per Eventi e Cerimonie')
   );
   assert.equal(productJson['@type'], 'Product');
-  assert.equal(productJson.offers.priceCurrency, 'EUR');
-  assert.equal(productJson.offers.price, '58.00');
+  assert.equal(productJson.brand.name, 'La Torta Di Julia');
+  assert.equal(productJson.offers, undefined);
 });
 
 test('buildSitemapXml generates valid XML including all available cakes', () => {

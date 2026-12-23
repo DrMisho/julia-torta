@@ -2,7 +2,6 @@ import {
   buildBakeryJsonLd,
   buildProductJsonLd,
   escapeHtml,
-  formatEuro,
 } from '../lib/catalog';
 import {
   CakeRecord,
@@ -128,7 +127,7 @@ function renderStorefrontShell(opts: StorefrontShellOptions): string {
     <div id="mobile-nav" data-mobile-menu class="hidden border-t border-line bg-surface px-4 py-4 md:hidden">
       <nav aria-label="Navigazione mobile" class="flex flex-col gap-2 text-sm font-medium">
         <a href="/" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Home</a>
-        <a href="/cakes" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Collezioni &amp; Prezzi</a>
+        <a href="/cakes" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Collezioni</a>
         <a href="/#chi-siamo" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Chi Siamo</a>
         <a href="/#sedi" class="rounded-lg px-3 py-2.5 text-ink hover:bg-surface-subtle">Le Sedi (Milano &amp; Crema)</a>
         <a href="/#contatti" class="mt-2 inline-flex items-center justify-center rounded-lg bg-brand px-4 py-3 text-center font-semibold text-white hover:bg-brand-hover">Ordina Su Misura</a>
@@ -208,11 +207,8 @@ function renderCakeCard(cake: CakeRecord, categoryName: string): string {
         </h3>
         <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-muted">${escapeHtml(cake.description)}</p>
       </div>
-      <div class="mt-5 flex items-baseline justify-between border-t border-line pt-4">
-        <div class="flex items-baseline gap-1.5">
-          <span class="text-base font-bold text-ink tabular-nums">${escapeHtml(formatEuro(cake.price))}</span>
-          <span class="text-xs text-ink-muted">${escapeHtml(cake.unit)}</span>
-        </div>
+      <div class="mt-5 flex items-center justify-between border-t border-line pt-4">
+        <span class="text-xs font-medium text-ink-muted">Su ordinazione</span>
         <a href="/cakes/${escapeHtml(cake.slug)}" class="text-sm font-semibold text-brand transition-colors hover:text-brand-hover whitespace-nowrap shrink-0">Scopri dettagli</a>
       </div>
     </div>
@@ -373,7 +369,7 @@ export function renderHomePage(params: {
 
     <div class="mt-12 text-center">
       <a href="/cakes" class="inline-flex items-center justify-center rounded-lg border border-ink bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-white">
-        Apri il Catalogo Completo &amp; Listino Prezzi
+        Apri il Catalogo Completo
       </a>
     </div>
   </section>
@@ -509,7 +505,6 @@ export function renderMenuPage(params: {
   cakes: CakeRecord[];
   categoryNameById: Map<number, string>;
   activeCategory: string;
-  activePrice: string;
   searchTerm: string;
   assets: AssetTags;
 }): string {
@@ -517,7 +512,6 @@ export function renderMenuPage(params: {
     const qs = new URLSearchParams();
     if (cat) qs.set('category', cat);
     if (params.searchTerm) qs.set('search', params.searchTerm);
-    if (params.activePrice) qs.set('price', params.activePrice);
     const s = qs.toString();
     return s ? `/cakes?${s}` : '/cakes';
   };
@@ -549,7 +543,7 @@ export function renderMenuPage(params: {
       <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
         <a href="/" class="hover:text-ink">Home</a>
         <span aria-hidden="true" class="mx-2">/</span>
-        <span class="text-ink">Collezioni &amp; Prezzi</span>
+        <span class="text-ink">Collezioni</span>
       </nav>
 
       <div class="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -564,15 +558,8 @@ export function renderMenuPage(params: {
           ${params.activeCategory ? `<input type="hidden" name="category" value="${escapeHtml(params.activeCategory)}">` : ''}
           <label for="menu-search" class="sr-only">Cerca una torta o dolce</label>
           <input id="menu-search" type="search" name="search" value="${escapeHtml(params.searchTerm)}" placeholder="Cerca torta, pistacchio, frutta..." class="w-full rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink sm:w-64 focus:border-brand focus:bg-surface focus:outline-none">
-          <label for="menu-price" class="sr-only">Fascia di prezzo</label>
-          <select id="menu-price" name="price" class="rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:bg-surface focus:outline-none">
-            <option value="">Tutti i prezzi</option>
-            <option value="under_35" ${params.activePrice === 'under_35' ? 'selected' : ''}>Fino a €35</option>
-            <option value="35_60" ${params.activePrice === '35_60' ? 'selected' : ''}>€35 – €60</option>
-            <option value="over_60" ${params.activePrice === 'over_60' ? 'selected' : ''}>Oltre €60</option>
-          </select>
-          <button type="submit" class="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover whitespace-nowrap shrink-0">Filtra</button>
-          ${params.searchTerm || params.activeCategory || params.activePrice ? `<a href="/cakes" class="text-sm font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline whitespace-nowrap shrink-0">Ripristina</a>` : ''}
+          <button type="submit" class="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover whitespace-nowrap shrink-0">Cerca</button>
+          ${params.searchTerm || params.activeCategory ? `<a href="/cakes" class="text-sm font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline whitespace-nowrap shrink-0">Ripristina</a>` : ''}
         </form>
       </div>
 
@@ -588,9 +575,9 @@ export function renderMenuPage(params: {
   </section>`;
 
   return renderStorefrontShell({
-    title: 'Menu e Prezzi Torte Artigianali | La Torta Di Julia Milano & Crema',
+    title: 'Menu e Collezioni Torte Artigianali | La Torta Di Julia Milano & Crema',
     description:
-      'Scopri il menu completo e i prezzi di La Torta Di Julia: torte personalizzate, 18esimi, torte bambini, cheesecake, crostate e baklava al pistacchio.',
+      'Scopri il menu completo di La Torta Di Julia: torte personalizzate, 18esimi, torte bambini, cheesecake, crostate e baklava al pistacchio.',
     canonicalUrl: `${params.baseUrl}/cakes`,
     baseUrl: params.baseUrl,
     activePath: 'cakes',
@@ -652,12 +639,7 @@ export function renderCakeDetailPage(params: {
 
           <h1 class="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">${escapeHtml(params.cake.cakeName)}</h1>
 
-          <div class="mt-5 flex items-baseline gap-2 border-y border-line py-4">
-            <span class="text-3xl font-bold text-ink tabular-nums">${escapeHtml(formatEuro(params.cake.price))}</span>
-            <span class="text-sm text-ink-muted">${escapeHtml(params.cake.unit)}</span>
-          </div>
-
-          <p class="mt-5 text-base leading-relaxed text-ink-muted">${escapeHtml(params.cake.description)}</p>
+          <p class="mt-5 border-t border-line pt-5 text-base leading-relaxed text-ink-muted">${escapeHtml(params.cake.description)}</p>
 
           <dl class="mt-6 grid gap-4 border-t border-line pt-6 text-sm sm:grid-cols-2">
             ${params.cake.servings ? `<div><dt class="font-semibold text-ink">Porzioni / Formato</dt><dd class="mt-1 text-ink-muted">${escapeHtml(params.cake.servings)}</dd></div>` : ''}

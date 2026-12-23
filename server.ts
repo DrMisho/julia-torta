@@ -299,12 +299,10 @@ async function startServer(): Promise<void> {
 
   app.get('/cakes', (req, res) => {
     const activeCategory = typeof req.query.category === 'string' ? req.query.category : '';
-    const activePrice = typeof req.query.price === 'string' ? req.query.price : '';
     const searchTerm = typeof req.query.search === 'string' ? req.query.search : '';
 
     const filtered = filterCakes(cakes, categories, {
       category: activeCategory,
-      price: activePrice,
       search: searchTerm,
     });
 
@@ -315,7 +313,6 @@ async function startServer(): Promise<void> {
         cakes: filtered,
         categoryNameById: getCategoryMap(),
         activeCategory,
-        activePrice,
         searchTerm,
         assets,
       })

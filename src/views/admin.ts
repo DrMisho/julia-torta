@@ -1,4 +1,4 @@
-import { escapeHtml, formatEuro } from '../lib/catalog';
+import { escapeHtml } from '../lib/catalog';
 import { CakeRecord, CategoryRecord, ContactRecord } from '../lib/seedData';
 import { AssetTags } from './storefront';
 
@@ -197,7 +197,6 @@ export function renderAdminDashboardPage(params: {
           </div>
         </td>
         <td class="px-4 py-3 text-xs text-slate-600">${escapeHtml(params.categoryNameById.get(cake.categoryId) ?? '—')}</td>
-        <td class="px-4 py-3 text-right font-mono text-xs font-medium text-slate-900 tabular-nums">${escapeHtml(formatEuro(cake.price))}</td>
         <td class="px-5 py-3 text-right">
           <a href="/admin/cakes/${escapeHtml(cake.slug)}/edit" class="text-xs font-semibold text-brand hover:underline">Modifica</a>
         </td>
@@ -265,7 +264,6 @@ export function renderAdminDashboardPage(params: {
             <tr>
               <th class="px-5 py-3 font-medium">Prodotto</th>
               <th class="px-4 py-3 font-medium">Categoria</th>
-              <th class="px-4 py-3 text-right font-medium">Prezzo</th>
               <th class="px-5 py-3 text-right font-medium">Azione</th>
             </tr>
           </thead>
@@ -339,10 +337,6 @@ export function renderAdminCakesPage(params: {
           </div>
         </td>
         <td class="px-4 py-3.5 text-xs text-slate-700">${escapeHtml(params.categoryNameById.get(cake.categoryId) ?? '—')}</td>
-        <td class="px-4 py-3.5 text-right font-mono text-sm font-semibold text-slate-900 tabular-nums">
-          ${escapeHtml(formatEuro(cake.price))}
-          <span class="block font-sans text-xs font-normal text-slate-500">${escapeHtml(cake.unit)}</span>
-        </td>
         <td class="px-4 py-3.5 text-xs">
           <span class="font-medium ${cake.isAvailable ? 'text-emerald-700' : 'text-red-700'}">${cake.isAvailable ? 'Disponibile' : 'Nascosto'}</span>
           ${cake.isFeatured ? `<span class="text-slate-400"> · </span><span class="font-medium text-amber-700">In Evidenza</span>` : ''}
@@ -364,7 +358,7 @@ export function renderAdminCakesPage(params: {
   <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
     <div>
       <h1 class="text-xl font-bold text-slate-900">Gestione Prodotti &amp; Torte</h1>
-      <p class="mt-0.5 text-sm text-slate-500">Modifica prezzi, fotografie, descrizioni e metadati SEO del catalogo.</p>
+      <p class="mt-0.5 text-sm text-slate-500">Modifica fotografie, descrizioni, disponibilità e metadati SEO del catalogo.</p>
     </div>
     <a href="/admin/cakes/create" class="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover whitespace-nowrap shrink-0">+ Aggiungi Prodotto</a>
   </div>
@@ -388,12 +382,11 @@ export function renderAdminCakesPage(params: {
           <tr>
             <th class="px-5 py-3.5">Prodotto</th>
             <th class="px-4 py-3.5">Categoria</th>
-            <th class="px-4 py-3.5 text-right">Prezzo</th>
             <th class="px-4 py-3.5">Stato</th>
             <th class="px-5 py-3.5 text-right">Azioni</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100">${rows || '<tr><td colspan="5" class="px-5 py-12 text-center text-sm text-slate-500">Nessun prodotto trovato.</td></tr>'}</tbody>
+        <tbody class="divide-y divide-slate-100">${rows || '<tr><td colspan="4" class="px-5 py-12 text-center text-sm text-slate-500">Nessun prodotto trovato.</td></tr>'}</tbody>
       </table>
     </div>
   </div>`;
@@ -465,24 +458,12 @@ export function renderAdminCakeFormPage(params: {
           ${errs.category_id ? `<p class="mt-1 text-xs text-red-700">${escapeHtml(errs.category_id)}</p>` : ''}
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="price" class="block text-sm font-medium text-slate-700">Prezzo (€) *</label>
-            <input id="price" name="price" type="number" step="0.50" min="1" required value="${val('price', params.cake ? String(params.cake.price) : '')}" placeholder="45.00" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 font-mono text-sm tabular-nums focus:border-brand focus:outline-none">
-            ${errs.price ? `<p class="mt-1 text-xs text-red-700">${escapeHtml(errs.price)}</p>` : ''}
-          </div>
-          <div>
-            <label for="unit" class="block text-sm font-medium text-slate-700">Unità *</label>
-            <input id="unit" name="unit" type="text" required value="${val('unit', params.cake?.unit ?? 'al kg')}" placeholder="al kg" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
-          </div>
-        </div>
-
         <div>
           <label for="servings" class="block text-sm font-medium text-slate-700">Porzioni / Formato</label>
           <input id="servings" name="servings" type="text" value="${val('servings', params.cake?.servings ?? '')}" placeholder="Es. 12 – 20 porzioni" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
         </div>
 
-        <div>
+        <div class="md:col-span-2">
           <label for="allergens" class="block text-sm font-medium text-slate-700">Allergeni</label>
           <input id="allergens" name="allergens" type="text" value="${val('allergens', params.cake?.allergens ?? '')}" placeholder="Es. Glutine, Uova, Latte, Pistacchio" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
         </div>

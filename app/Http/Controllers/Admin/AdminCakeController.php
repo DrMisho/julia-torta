@@ -44,6 +44,8 @@ class AdminCakeController extends Controller
     {
         $data = $request->validated();
         $data['slug'] = $this->generateUniqueSlug($data['cake_name']);
+        $data['price'] = $data['price'] ?? 0;
+        $data['unit'] = $data['unit'] ?? 'al kg';
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_available'] = $request->boolean('is_available');
 
@@ -71,6 +73,8 @@ class AdminCakeController extends Controller
     {
         $data = $request->validated();
         $data['slug'] = $this->generateUniqueSlug($data['cake_name'], $cake->id);
+        $data['price'] = $data['price'] ?? ($cake->price ?? 0);
+        $data['unit'] = $data['unit'] ?? ($cake->unit ?: 'al kg');
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_available'] = $request->boolean('is_available');
 

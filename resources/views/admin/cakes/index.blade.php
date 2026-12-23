@@ -2,7 +2,7 @@
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
             <h1 class="text-xl font-bold text-slate-900">Gestione Prodotti &amp; Torte</h1>
-            <p class="mt-0.5 text-sm text-slate-500">Modifica prezzi, fotografie, descrizioni e metadati SEO del catalogo.</p>
+            <p class="mt-0.5 text-sm text-slate-500">Modifica fotografie, descrizioni, disponibilità e metadati SEO del catalogo.</p>
         </div>
         <a href="{{ route('admin.cakes.create') }}" class="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover whitespace-nowrap shrink-0">
             + Aggiungi Prodotto
@@ -41,7 +41,6 @@
                     <tr>
                         <th class="px-5 py-3.5">Prodotto</th>
                         <th class="px-4 py-3.5">Categoria</th>
-                        <th class="px-4 py-3.5 text-right">Prezzo</th>
                         <th class="px-4 py-3.5">Stato</th>
                         <th class="px-5 py-3.5 text-right">Azioni</th>
                     </tr>
@@ -59,10 +58,6 @@
                                 </div>
                             </td>
                             <td class="px-4 py-3.5 text-xs text-slate-700">{{ $cake->category?->name ?? '—' }}</td>
-                            <td class="px-4 py-3.5 text-right font-mono text-sm font-semibold text-slate-900 tabular-nums">
-                                {{ $cake->formatted_price }}
-                                <span class="block font-sans text-xs font-normal text-slate-500">{{ $cake->unit }}</span>
-                            </td>
                             <td class="px-4 py-3.5 text-xs">
                                 <span class="font-medium {{ $cake->is_available ? 'text-emerald-700' : 'text-red-700' }}">
                                     {{ $cake->is_available ? 'Disponibile' : 'Nascosto' }}
@@ -87,7 +82,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-12 text-center text-sm text-slate-500">
+                            <td colspan="4" class="px-5 py-12 text-center text-sm text-slate-500">
                                 Nessun prodotto trovato. <a href="{{ route('admin.cakes.create') }}" class="font-semibold text-brand hover:underline">Aggiungi il primo prodotto</a>.
                             </td>
                         </tr>

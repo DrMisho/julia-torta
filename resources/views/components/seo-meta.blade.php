@@ -24,7 +24,6 @@
         'telephone' => config('store.phone', '+39 380 691 6116'),
         'email' => config('store.email', 'Mishooo@hotmail.it'),
         'servesCuisine' => ['Pasticceria Italiana', 'Cake Design', 'Dolci Orientali'],
-        'priceRange' => '€€',
         'sameAs' => array_values(config('store.socials', [])),
         'department' => collect($branches)->map(fn (array $b): array => [
             '@type' => 'Bakery',
@@ -59,19 +58,6 @@
             'brand' => [
                 '@type' => 'Brand',
                 'name' => 'La Torta Di Julia',
-            ],
-            'offers' => [
-                '@type' => 'Offer',
-                'url' => route('cakes.show', $cake->slug),
-                'priceCurrency' => 'EUR',
-                'price' => number_format((float) $cake->price, 2, '.', ''),
-                'availability' => $cake->is_available
-                    ? 'https://schema.org/InStock'
-                    : 'https://schema.org/OutOfStock',
-                'seller' => [
-                    '@type' => 'Bakery',
-                    'name' => 'La Torta Di Julia',
-                ],
             ],
         ];
     }

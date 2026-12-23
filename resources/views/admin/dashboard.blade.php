@@ -36,7 +36,6 @@
                         <tr>
                             <th class="px-5 py-3 font-medium">Prodotto</th>
                             <th class="px-4 py-3 font-medium">Categoria</th>
-                            <th class="px-4 py-3 text-right font-medium">Prezzo</th>
                             <th class="px-5 py-3 text-right font-medium">Azione</th>
                         </tr>
                     </thead>
@@ -50,14 +49,13 @@
                                     </div>
                                 </td>
                                 <td class="px-4 py-3 text-xs text-slate-600">{{ $cake->category?->name ?? '—' }}</td>
-                                <td class="px-4 py-3 text-right font-mono text-xs font-medium text-slate-900 tabular-nums">{{ $cake->formatted_price }}</td>
                                 <td class="px-5 py-3 text-right">
                                     <a href="{{ route('admin.cakes.edit', $cake->slug) }}" class="text-xs font-semibold text-brand hover:underline">Modifica</a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-5 py-8 text-center text-sm text-slate-500">Nessun prodotto presente.</td>
+                                <td colspan="3" class="px-5 py-8 text-center text-sm text-slate-500">Nessun prodotto presente.</td>
                             </tr>
                         @endforelse
                     </tbody>
