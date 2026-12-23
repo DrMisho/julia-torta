@@ -9,7 +9,7 @@
 ])
 
 @php
-    $ogImage = $image ?: asset('assets/aistudio/photo_2025-01-22_19-12-08_c609388c.jpg');
+    $ogImage = $image ?: asset('storage/cakes/torta-reale-18-anni-con-corona.jpg');
     $canonicalUrl = $canonical ?: url()->current();
     $branches = config('store.branches', []);
 

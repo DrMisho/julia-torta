@@ -40,7 +40,8 @@ import {
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = process.cwd();
 const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
-const UPLOADS_DIR = path.resolve(PUBLIC_DIR, 'uploads');
+const STORAGE_PUBLIC_DIR = path.resolve(ROOT_DIR, 'storage', 'app', 'public');
+const UPLOADS_DIR = path.resolve(STORAGE_PUBLIC_DIR, 'cakes');
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
 // In-memory store pre-seeded with the exact same 5 categories, 15 attached product photos, and 2 inquiries
@@ -169,7 +170,7 @@ function resolveUploadedUrl(file?: Express.Multer.File): string | null {
   if (!resolved.startsWith(UPLOADS_DIR + path.sep)) {
     return null;
   }
-  return `/uploads/${path.basename(resolved)}`;
+  return `/storage/cakes/${path.basename(resolved)}`;
 }
 
 function getBaseUrl(req: Request): string {
@@ -256,7 +257,9 @@ async function startServer(): Promise<void> {
     };
   }
 
-  // Static public assets (favicon.svg, /assets/aistudio/*, /uploads/*, /build/*, /img/*)
+  // Mirror Laravel's `php artisan storage:link` (/storage -> storage/app/public)
+  app.use('/storage', express.static(STORAGE_PUBLIC_DIR, { maxAge: '1h' }));
+  // Static public assets (favicon.svg, /build/*, /img/*)
   app.use(express.static(PUBLIC_DIR, { maxAge: '1h' }));
 
   // Auth Guard Middleware for Admin Routes
@@ -615,7 +618,7 @@ async function startServer(): Promise<void> {
       id: nextCakeId++,
       slug,
       ...validation.data,
-      thumbnail: uploadedUrl || '/assets/aistudio/photo_2025-01-22_19-12-08_c609388c.jpg',
+      thumbnail: uploadedUrl || '/storage/cakes/torta-reale-18-anni-con-corona.jpg',
       sortOrder: cakes.length + 1,
       updatedAt: new Date().toISOString(),
     };
@@ -760,7 +763,7 @@ async function startServer(): Promise<void> {
       name,
       slug: uniqueSlug(slugify(name), categories.map((c) => c.slug)),
       description,
-      image: '/assets/aistudio/photo_2025-01-22_19-12-08_c609388c.jpg',
+      image: '/storage/categories/torte-eventi-cerimonie.jpg',
       sortOrder,
       updatedAt: new Date().toISOString(),
     });

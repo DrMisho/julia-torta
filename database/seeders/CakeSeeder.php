@@ -7,6 +7,8 @@ namespace Database\Seeders;
 use App\Models\Cake;
 use App\Models\Category;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class CakeSeeder extends Seeder
 {
@@ -22,7 +24,7 @@ class CakeSeeder extends Seeder
                 'price' => 58.00,
                 'unit' => 'al kg',
                 'servings' => '30 – 50 porzioni (3 piani)',
-                'thumbnail' => 'assets/aistudio/photo_2025-01-22_19-12-08_c609388c.jpg',
+                'thumbnail' => 'cakes/torta-reale-18-anni-con-corona.jpg',
                 'description' => 'Scenografica torta a tre piani rivestita in pasta di zucchero bianco avorio, impreziosita da fasce di strass argentati, rose scolpite a mano, numero 18 scintillante e tiara reale sulla sommità. Farcitura personalizzabile a scelta tra crema chantilly, frutti di bosco, pistacchio o cioccolato belga.',
                 'allergens' => 'Glutine, Uova, Latte, possibili tracce di Frutta a guscio',
                 'is_featured' => true,
@@ -38,7 +40,7 @@ class CakeSeeder extends Seeder
                 'price' => 52.00,
                 'unit' => 'al kg',
                 'servings' => '15 – 25 porzioni',
-                'thumbnail' => 'assets/aistudio/IMG-20250121-WA0004_18cc4709.jpg',
+                'thumbnail' => 'cakes/torta-corona-reale-blu-e-oro.jpg',
                 'description' => 'Eleganza regale in pasta di zucchero blu notte con lavorazione matelassé trapuntata a mano, perle dorate, fregi barocchi in oro alimentare lungo la base e corona reale dorata. Ideale per compleanni esclusivi, anniversari ed eventi serali.',
                 'allergens' => 'Glutine, Uova, Latte, Soia',
                 'is_featured' => true,
@@ -54,7 +56,7 @@ class CakeSeeder extends Seeder
                 'price' => 95.00,
                 'unit' => 'a vassoio evento',
                 'servings' => '25 – 40 ospiti per selezione',
-                'thumbnail' => 'assets/aistudio/photo_2024-10-26_23-07-02_225cb693.jpg',
+                'thumbnail' => 'cakes/tavolo-dolci-catering-boutique.jpg',
                 'description' => 'Il meglio del nostro banco pasticceria direttamente al tuo evento: selezione completa preparata al momento con torta personalizzata centrale, croissant sfogliati, baklava assortita, maamoul al pistacchio e mignon artigianali per feste private e aziendali a Milano e Crema.',
                 'allergens' => 'Glutine, Uova, Latte, Frutta a guscio (Pistacchio, Noci, Nocciole)',
                 'is_featured' => false,
@@ -70,7 +72,7 @@ class CakeSeeder extends Seeder
                 'price' => 48.00,
                 'unit' => 'al kg',
                 'servings' => '12 – 20 porzioni',
-                'thumbnail' => 'assets/aistudio/photo_2024-10-26_23-07-03_c7a64c41.jpg',
+                'thumbnail' => 'cakes/torta-fumetto-pop-art-julia.jpg',
                 'description' => 'L\'iconica Cartoon Cake effetto 2D disegnata a mano! Glassatura colante rosa fragola con contorni neri stile fumetto, maxi candelina a righe, ciuffi di panna con ciliegie lucide e codette pop-art. Dedica personalizzabile sul vassoio.',
                 'allergens' => 'Glutine, Uova, Latte',
                 'is_featured' => true,
@@ -86,7 +88,7 @@ class CakeSeeder extends Seeder
                 'price' => 55.00,
                 'unit' => 'al kg',
                 'servings' => '20 – 30 porzioni (2 piani)',
-                'thumbnail' => 'assets/aistudio/photo_2024-10-26_23-07-08__2__7d962783.jpg',
+                'thumbnail' => 'cakes/torta-chef-pasticcere-atelier.jpg',
                 'description' => 'Torta scultura a due piani dedicata agli amanti della cucina e dell\'arte bianca: giacca da chef doppio petto, cappello da cuoco con nome inciso, e miniature interamente commestibili di baguette, croissant, mattarello, macaron e ciambelle.',
                 'allergens' => 'Glutine, Uova, Latte, possibili tracce di Frutta a guscio',
                 'is_featured' => true,
@@ -102,7 +104,7 @@ class CakeSeeder extends Seeder
                 'price' => 44.00,
                 'unit' => 'al kg',
                 'servings' => '10 – 16 porzioni',
-                'thumbnail' => 'assets/aistudio/IMG-20250121-WA0003_e445a4bb.jpg',
+                'thumbnail' => 'cakes/torta-cuore-vintage-lambeth-lavanda.jpg',
                 'description' => 'Raffinata torta a forma di cuore decorata con l\'antica tecnica Lambeth in crema al burro meringata color lavanda: festoni, rosette e bordi a conchiglia con dedica ironica o romantica scritta a mano. Colori e frase interamente personalizzabili.',
                 'allergens' => 'Glutine, Uova, Latte',
                 'is_featured' => true,
@@ -118,7 +120,7 @@ class CakeSeeder extends Seeder
                 'price' => 46.00,
                 'unit' => 'al kg',
                 'servings' => '12 – 18 porzioni',
-                'thumbnail' => 'assets/aistudio/photo_2024-10-26_23-07-04_c1dd38a7.jpg',
+                'thumbnail' => 'cakes/torta-marinaio-veliero-e-timone.jpg',
                 'description' => 'Torta a tema nautico con veliero tridimensionale blu navy e bianco, timone dorato a rilievo, corda marinara, stelle marine, conchiglie perlate e sabbia di biscotto croccante. Perfetta per compleanni estivi e piccoli capitani.',
                 'allergens' => 'Glutine, Uova, Latte',
                 'is_featured' => false,
@@ -134,7 +136,7 @@ class CakeSeeder extends Seeder
                 'price' => 45.00,
                 'unit' => 'al kg',
                 'servings' => '14 – 20 porzioni',
-                'thumbnail' => 'assets/aistudio/IMG-20250121-WA0005_69a85c66.jpg',
+                'thumbnail' => 'cakes/torta-fiaba-del-ghiaccio-frozen.jpg',
                 'description' => 'Incantevole torta alta rivestita in delicata crema celeste ghiaccio con sfumature lilla, ciuffi bicolore, fiocchi di neve in pasta di zucchero, perline di zucchero e stampa alimentare ad alta definizione dei personaggi preferiti dai bambini.',
                 'allergens' => 'Glutine, Uova, Latte',
                 'is_featured' => true,
@@ -150,7 +152,7 @@ class CakeSeeder extends Seeder
                 'price' => 40.00,
                 'unit' => 'al kg',
                 'servings' => '20 – 35 porzioni (rettangolare)',
-                'thumbnail' => 'assets/aistudio/photo_2024-10-26_23-07-08_f8c6f193.jpg',
+                'thumbnail' => 'cakes/torta-nascita-orsetto-in-mongolfiera.jpg',
                 'description' => 'Dolce torta rettangolare per baby shower, nascita e battesimo, rifinita con doppia cornice di ciuffi di panna montata celeste e avorio, perline di zucchero e illustrazione acquerello con orsetto in mongolfiera e dedica di benvenuto personalizzata.',
                 'allergens' => 'Glutine, Uova, Latte',
                 'is_featured' => false,
@@ -166,7 +168,7 @@ class CakeSeeder extends Seeder
                 'price' => 36.00,
                 'unit' => 'al kg',
                 'servings' => '8 – 14 porzioni',
-                'thumbnail' => 'assets/aistudio/photo_2024-10-26_23-07-07_0a21b0c0.jpg',
+                'thumbnail' => 'cakes/cheesecake-ai-frutti-di-bosco-freschi.jpg',
                 'description' => 'Base croccante di biscotto al burro, mousse vellutata al formaggio fresco e vaniglia del Madagascar, sigillata da una coulis rubino ai frutti rossi e coronata ogni mattina con fragole, more, mirtilli e ribes freschissimi.',
                 'allergens' => 'Glutine, Latte, Uova',
                 'is_featured' => true,
@@ -182,7 +184,7 @@ class CakeSeeder extends Seeder
                 'price' => 34.00,
                 'unit' => 'al kg',
                 'servings' => '12 – 24 porzioni',
-                'thumbnail' => 'assets/aistudio/IMG-20250121-WA0008_208c7bfa.jpg',
+                'thumbnail' => 'cakes/crostata-reale-di-frutta-fresca-e-crema.jpg',
                 'description' => 'Guscio friabile di pasta frolla al burro preparata artigianalmente, farcito con generosa crema pasticcera alla bacca di vaniglia e ricoperto a mosaico con pesche, kiwi, fragole, lamponi e mirtilli selezionati ogni giorno.',
                 'allergens' => 'Glutine, Uova, Latte',
                 'is_featured' => false,
@@ -198,7 +200,7 @@ class CakeSeeder extends Seeder
                 'price' => 42.00,
                 'unit' => 'al kg',
                 'servings' => 'Vassoi da 500g, 1kg o 2kg',
-                'thumbnail' => 'assets/aistudio/IMG-20250121-WA0006_ea0dc643.jpg',
+                'thumbnail' => 'cakes/vassoio-gran-selezione-baklava-pistacchio.jpg',
                 'description' => 'Assortimento regale di alta pasticceria mediorientale preparato nel nostro laboratorio: nidi di kataifi alla nocciola e pistacchio, dolcetti al cocco, rotolini croccanti di pistacchio verde, baklava sfogliata al burro chiarificato e ballorieh bianca. Perfetto come regalo di prestigio.',
                 'allergens' => 'Glutine, Latte (burro chiarificato), Frutta a guscio (Pistacchio, Nocciole, Anacardi)',
                 'is_featured' => true,
@@ -214,7 +216,7 @@ class CakeSeeder extends Seeder
                 'price' => 38.00,
                 'unit' => 'al kg',
                 'servings' => 'Confezioni da 500g o 1kg',
-                'thumbnail' => 'assets/aistudio/photo_2025-01-22_19-06-46_07ce437f.jpg',
+                'thumbnail' => 'cakes/mabroumeh-croccante-al-pistacchio.jpg',
                 'description' => 'Sottili fili dorati di pasta kataifi avvolti a mano attorno a un cuore generoso di pistacchi verdi interi tostati, cotti al forno fino a croccantezza dorata e bagnati con leggero sciroppo ai fiori d\'arancio.',
                 'allergens' => 'Glutine, Latte, Frutta a guscio (Pistacchio)',
                 'is_featured' => false,
@@ -230,7 +232,7 @@ class CakeSeeder extends Seeder
                 'price' => 36.00,
                 'unit' => 'al kg',
                 'servings' => 'Confezioni da 500g o 1kg',
-                'thumbnail' => 'assets/aistudio/photo_2024-10-26_23-07-01_ac0eef65.jpg',
+                'thumbnail' => 'cakes/nidi-di-fillo-al-pistacchio-osh-el-bulbul.jpg',
                 'description' => 'Delicati nidi di pasta fillo arrotolati a mano, dorati lentamente con burro puro e farciti al centro con pistacchi selezionati interi. Leggeri, friabili e dal profumo irresistibile.',
                 'allergens' => 'Glutine, Latte, Frutta a guscio (Pistacchio)',
                 'is_featured' => false,
@@ -246,7 +248,7 @@ class CakeSeeder extends Seeder
                 'price' => 32.00,
                 'unit' => 'al kg',
                 'servings' => 'Confezioni da 500g o 1kg',
-                'thumbnail' => 'assets/aistudio/photo_2024-10-26_23-06-59_582a40da.jpg',
+                'thumbnail' => 'cakes/maamoul-artigianali-al-pistacchio.jpg',
                 'description' => 'Tradizionali frollini di semola profumati all\'acqua di rose e mahlab, intagliati in stampi artigianali con un ricco ripieno di pistacchio verde e delicata spolverata di zucchero a velo. Disponibili anche con noci o datteri.',
                 'allergens' => 'Glutine, Latte, Frutta a guscio (Pistacchio)',
                 'is_featured' => false,
@@ -257,7 +259,14 @@ class CakeSeeder extends Seeder
             ],
         ];
 
+        $disk = Storage::disk('public');
+
         foreach ($cakes as $cake) {
+            $sourcePath = database_path('seeders/images/' . $cake['thumbnail']);
+            if (File::exists($sourcePath) && $disk->missing($cake['thumbnail'])) {
+                $disk->put($cake['thumbnail'], File::get($sourcePath));
+            }
+
             Cake::query()->updateOrCreate(
                 ['slug' => $cake['slug']],
                 $cake

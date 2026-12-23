@@ -31,7 +31,7 @@
                     <div class="grid h-full grid-cols-12 gap-4">
                         <div class="col-span-7 overflow-hidden rounded-2xl border border-line bg-surface-subtle">
                             <img
-                                src="{{ asset('assets/aistudio/photo_2025-01-22_19-12-08_c609388c.jpg') }}"
+                                src="{{ asset('storage/cakes/torta-reale-18-anni-con-corona.jpg') }}"
                                 alt="Torta Reale 18 Anni a tre piani con corona – La Torta Di Julia"
                                 referrerpolicy="no-referrer"
                                 class="h-full min-h-[340px] w-full object-cover lg:h-full"
@@ -40,7 +40,7 @@
                         <div class="col-span-5 grid grid-rows-2 gap-4">
                             <div class="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
                                 <img
-                                    src="{{ asset('assets/aistudio/photo_2024-10-26_23-07-07_0a21b0c0.jpg') }}"
+                                    src="{{ asset('storage/cakes/cheesecake-ai-frutti-di-bosco-freschi.jpg') }}"
                                     alt="Cheesecake ai frutti di bosco freschi"
                                     referrerpolicy="no-referrer"
                                     class="h-full min-h-[160px] w-full object-cover"
@@ -48,7 +48,7 @@
                             </div>
                             <div class="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
                                 <img
-                                    src="{{ asset('assets/aistudio/IMG-20250121-WA0006_ea0dc643.jpg') }}"
+                                    src="{{ asset('storage/cakes/vassoio-gran-selezione-baklava-pistacchio.jpg') }}"
                                     alt="Vassoio Gran Selezione Baklava e Pistacchio"
                                     referrerpolicy="no-referrer"
                                     class="h-full min-h-[160px] w-full object-cover"
@@ -147,7 +147,7 @@
                 <div class="lg:col-span-6">
                     <div class="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
                         <img
-                            src="{{ asset('assets/aistudio/photo_2024-10-26_23-07-02_225cb693.jpg') }}"
+                            src="{{ asset('storage/cakes/tavolo-dolci-catering-boutique.jpg') }}"
                             alt="La nostra pasticceria artigianale La Torta Di Julia"
                             loading="lazy"
                             referrerpolicy="no-referrer"

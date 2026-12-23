@@ -29,7 +29,7 @@ interface StorefrontShellOptions {
 }
 
 function renderStorefrontShell(opts: StorefrontShellOptions): string {
-  const ogImg = opts.ogImage ?? `${opts.baseUrl}/assets/aistudio/photo_2025-01-22_19-12-08_c609388c.jpg`;
+  const ogImg = opts.ogImage ?? `${opts.baseUrl}/storage/cakes/torta-reale-18-anni-con-corona.jpg`;
   const bakeryLd = buildBakeryJsonLd(opts.baseUrl, opts.description, ogImg);
   const keywords =
     'torte artigianali Milano, pasticceria Crema, torte personalizzate Milano, torta 18 anni, torta compleanno su misura, baklava pistacchio Milano, dolci orientali Crema, La Torta Di Julia, cake design Lombardia';
@@ -306,14 +306,14 @@ export function renderHomePage(params: {
         <div class="lg:col-span-6">
           <div class="grid h-full grid-cols-12 gap-4">
             <div class="col-span-7 overflow-hidden rounded-2xl border border-line bg-surface-subtle">
-              <img src="/assets/aistudio/photo_2025-01-22_19-12-08_c609388c.jpg" alt="Torta Reale 18 Anni a tre piani con corona – La Torta Di Julia" referrerpolicy="no-referrer" class="h-full min-h-[340px] w-full object-cover lg:h-full">
+              <img src="/storage/cakes/torta-reale-18-anni-con-corona.jpg" alt="Torta Reale 18 Anni a tre piani con corona – La Torta Di Julia" referrerpolicy="no-referrer" class="h-full min-h-[340px] w-full object-cover lg:h-full">
             </div>
             <div class="col-span-5 grid grid-rows-2 gap-4">
               <div class="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
-                <img src="/assets/aistudio/photo_2024-10-26_23-07-07_0a21b0c0.jpg" alt="Cheesecake ai frutti di bosco freschi" referrerpolicy="no-referrer" class="h-full min-h-[160px] w-full object-cover">
+                <img src="/storage/cakes/cheesecake-ai-frutti-di-bosco-freschi.jpg" alt="Cheesecake ai frutti di bosco freschi" referrerpolicy="no-referrer" class="h-full min-h-[160px] w-full object-cover">
               </div>
               <div class="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
-                <img src="/assets/aistudio/IMG-20250121-WA0006_ea0dc643.jpg" alt="Vassoio Gran Selezione Baklava e Pistacchio" referrerpolicy="no-referrer" class="h-full min-h-[160px] w-full object-cover">
+                <img src="/storage/cakes/vassoio-gran-selezione-baklava-pistacchio.jpg" alt="Vassoio Gran Selezione Baklava e Pistacchio" referrerpolicy="no-referrer" class="h-full min-h-[160px] w-full object-cover">
               </div>
             </div>
           </div>
@@ -383,7 +383,7 @@ export function renderHomePage(params: {
       <div class="grid items-center gap-12 lg:grid-cols-12">
         <div class="lg:col-span-6">
           <div class="overflow-hidden rounded-2xl border border-line bg-surface-subtle">
-            <img src="/assets/aistudio/photo_2024-10-26_23-07-02_225cb693.jpg" alt="La nostra pasticceria artigianale La Torta Di Julia" loading="lazy" referrerpolicy="no-referrer" class="aspect-[4/3] w-full object-cover">
+            <img src="/storage/cakes/tavolo-dolci-catering-boutique.jpg" alt="La nostra pasticceria artigianale La Torta Di Julia" loading="lazy" referrerpolicy="no-referrer" class="aspect-[4/3] w-full object-cover">
           </div>
         </div>
         <div class="lg:col-span-6">
